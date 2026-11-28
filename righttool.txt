@@ -1,0 +1,21 @@
+group items by a key -> defaultdict
+count occuurences -> Counter
+Count per key with a condition -> defaultdict(int)
+add/remove from both ends fast -> deque
+keep only the last N items -> deque(maxlen=N)
+FIFO queue -> deque + popleft()
+Frequent index access/ slicing -> Plain list
+
+defaultdict --> "missing key? give a default and dont crash'
+Counter --> "count everyting, missing = 0"
+deque --> "lighting fast at both ends ? perfect for queues and last-N buffers"
+
+
+
+
+sortings.py
+sorted(x) --> returns new list
+works on any iterable , use when you uwant to keep the original
+x.sort(x)  --> returns none modifies in place
+works on only lists and use when want to mutate the origional list
+

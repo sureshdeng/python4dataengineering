@@ -1,0 +1,48 @@
+itemgetter - cleaner than lambda for fields
+from operator import itemgetter
+users = [
+    {"id": 3, "name": "Cleo", "age": 25},
+    {"id": 1, "name": "Ana",  "age": 32},
+    {"id": 2, "name": "Ben",  "age": 28},
+]
+
+sorted(users, key=lambda u: u["age"])
+# Ana(32)? No — sorted ascending by age: Cleo 25, Ben 28, Ana 32
+
+
+records = [
+    {"name": "Ana",  "score": 90, "age": 25},
+    {"name": "Ben",  "score": 90, "age": 22},
+    {"name": "Cleo", "score": 85, "age": 30},
+]
+
+# sort by score DESC, then age ASC
+sorted(records, key=lambda r: (-r["score"], r["age"]))
+# Ben (90,22), Ana (90,25), Cleo (85,30)
+sorted(users, key=itemgetter("age")) # instead of lambda u: u["age"]
+sorted(record, key=itemgetter("score", "age"))
+itemgetter("age") is fast because c-level version of lambda.
+
+You want to sort by...	Key
+The value itself	(nothing)
+Length	key=len
+Absolute value	key=abs
+A dict field	key=lambda d: d["field"] or itemgetter("field")
+Multiple fields	key=lambda d: (d["a"], d["b"]) or itemgetter("a", "b")
+Computed expression	key=lambda x: ...
+Case-insensitive string	key=str.lower
+Descending	add reverse=True
+
+key= takes a function, not a value. key=len not key=len(x).
+
+key never changes the items — it only decides the order. Your dicts stay dicts.
+
+Tuples sort element by element → use them for multi-field sorting.
+
+Negate numbers (-x) to flip one field's direction.
+
+sorted() returns new; .sort() mutates.
+
+Sorting is stable → equal keys keep their original relative order.
+
+reverse=True flips the whole result.
