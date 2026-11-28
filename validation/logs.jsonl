@@ -1,0 +1,3 @@
+{"level": "INFO", "service": "auth", "msg": "login ok", "duration_ms": 120}
+{"level": "FATAL", "service": "auth", "msg": "boom"}
+{"level": "ERROR", "service": "payments", "msg": "timeout", "duration_ms": -5}
