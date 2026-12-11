@@ -1,0 +1,7 @@
+{"ID": 1, "Level": "INFO", "ServiceName": "auth", "Message": "login ok", "DurationMS": 120}
+{"id": 2, "level": "ERROR", "service_name": "payments", "msg": "timeout", "duration_ms": 1500}
+{"Id": 3, "LEVEL": "INFO", "service": "auth", "MESSAGE": "logout", "durationMs": 80}
+{"id": 4, "level": "ERROR", "service": "auth", "msg": "bad token", "duration_ms": 300, "extra_field": "x"}
+{"id": 5, "Level": "WARN", "service": "payments", "msg": "slow query", "duration_ms": 500}
+{"id": 6, "level": "FATAL", "service": "auth", "msg": "disk full", "duration_ms": 900}
+{"id": 7, "level": "ERROR", "service": "payments", "msg": "timeout"}
